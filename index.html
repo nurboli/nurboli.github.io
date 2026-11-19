@@ -205,6 +205,16 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
         }
+
+        /* ---------- Content protection (deters casual copying/printing) ---------- */
+        html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+        img, a { -webkit-user-drag: none; }
+        @media print {
+            body * { visibility: hidden !important; }
+            body::before { content: "Printing is disabled for this website."; visibility: visible !important; display: block; padding: 2rem; font: 16px sans-serif; color: #000; }
+            #latticeCanvas { display: none !important; }
+        }
     </style>
 </head>
 <body class="bg-darkbg text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-900 min-h-screen relative overflow-x-hidden">
@@ -633,7 +643,7 @@
                 <div class="flex flex-wrap justify-center gap-2" id="expTabs" role="tablist">
                     <button role="tab" data-exp="academic" onclick="showExpTab('academic')" class="exp-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all">Academic Research & Teaching (9)</button>
                     <button role="tab" data-exp="industry" onclick="showExpTab('industry')" class="exp-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all">Industry & Engineering (5)</button>
-                    <button role="tab" data-exp="editorial" onclick="showExpTab('editorial')" class="exp-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all">Editorial, Peer Review & Service (8)</button>
+                    <button role="tab" data-exp="editorial" onclick="showExpTab('editorial')" class="exp-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all">Editorial, Peer Review & Service (9)</button>
                 </div>
                 <div class="space-y-12 max-w-5xl mx-auto" id="experienceList">
                     <div class="space-y-4" id="exp-academic">
@@ -904,6 +914,19 @@
                             </div>
                         </div>
                         <p class="text-slate-300 text-sm leading-relaxed">Simultaneously serving as Peer Reviewer, Layout/Design Editor and MEYJS Ambassador.</p>
+                    </div>
+                    <div class="exp-item glass-card p-6 rounded-2xl border-l-4 border-l-emerald-500">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-slate-800 pb-4 mb-4">
+                            <div>
+                                <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">NYUAD Career Development Center</span>
+                                <h4 class="text-lg font-heading font-bold text-slate-100">COP31 Student Delegate (Party Overflow)</h4>
+                            </div>
+                            <div class="sm:text-right shrink-0">
+                                <span class="px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs font-mono whitespace-nowrap">Nov 14 – 18, 2026</span>
+                                <p class="text-xs text-slate-400 mt-1">Antalya, T&uuml;rkiye (on-site)</p>
+                            </div>
+                        </div>
+                        <ul class="list-disc list-inside text-slate-300 text-sm space-y-2 leading-relaxed"><li>Selected as part of a team of 10 and sponsored as a Student Delegate to attend COP31 (Conference of the Parties 31, the United Nations Climate Change Conference 2026) in Antalya, Turkey.</li><li>Served as Party Overflow in the Blue Zone, with the United Arab Emirates Ministry of Climate Change and Environment.</li><li>Funded by the NYUAD Office of Sustainability and Stewardship and the NYUAD Career Development Center.</li></ul>
                     </div>
                     <div class="exp-item glass-card p-6 rounded-2xl border-l-4 border-l-amber-500">
                         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-slate-800 pb-4 mb-4">
@@ -1400,6 +1423,12 @@
                     <p class="text-slate-400 text-sm sm:text-base">Recognized for research excellence and active participation in international scientific societies and networks.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-emerald-500 space-y-2">
+                        <div class="text-emerald-400 text-2xl"><i class="fa-solid fa-earth-europe"></i></div>
+                        <h4 class="font-heading font-bold text-slate-100">COP31 Student Delegate (sponsored)</h4>
+                        <p class="text-xs text-slate-400 font-mono">NYUAD Career Development Center &amp; Office of Sustainability and Stewardship (Nov 2026)</p>
+                        <p class="text-xs text-slate-300">Selected in a team of 10 and fully sponsored to attend COP31, the UN Climate Change Conference 2026, in Antalya, T&uuml;rkiye (Nov 14&ndash;18), as Party Overflow in the Blue Zone with the UAE Ministry of Climate Change and Environment.</p>
+                    </div>
                     <div class="glass-card p-6 rounded-2xl border-l-4 border-l-emerald-500 space-y-2">
                         <div class="text-emerald-400 text-2xl"><i class="fa-solid fa-trophy"></i></div>
                         <h4 class="font-heading font-bold text-slate-100">NYU PhD Student Fellowship in Chemistry</h4>
@@ -2173,6 +2202,8 @@
             const HANDOFF = '<button type="button" data-act="handoff" class="mt-2 px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold">Send a message to Nurbol</button>';
 
             const KB = [
+                { k: ['cop31', 'cop 31', 'cop', 'climate', 'delegate', 'antalya', 'blue zone', 'sustainab', 'united nations'],
+                  a: 'In Nov 2026 Nurbol was selected in a team of 10 and sponsored by NYUAD as a Student Delegate at COP31 (UN Climate Change Conference) in Antalya, T&uuml;rkiye, serving as Party Overflow in the Blue Zone with the UAE Ministry of Climate Change and Environment. See ' + go('experience', 'Experience') + ' and ' + go('awards', 'Honors &amp; Awards') + '.' },
                 { k: ['who is', 'about nurbol', 'introduce', 'yourself', 'who are you', 'background', 'summary'],
                   a: 'Nurbol Ibadulla is a PhD student in Chemistry at New York University (Smart Materials Lab, Prof. Panče Naumov), based in Abu Dhabi. He is a materials scientist and battery R&amp;D specialist with 3.5+ years of research and industry experience across the US, France, Belgium, the UAE and Kazakhstan. See the ' + go('about', 'About section') + '.' },
                 { k: ['research', 'thesis', 'phd work', 'doctoral', 'focus', 'plastic crystal', 'organic crystal', 'working on'],
@@ -2204,7 +2235,7 @@
                 { k: ['education', 'degree', 'university', 'studied', 'study', 'school', 'master', 'bachelor', 'bsc', 'msc', 'gpa'],
                   a: 'Education: PhD in Chemistry at NYU (2025&ndash;), Master&rsquo;s in Materials Science and Engineering (University of Pau and University of Strasbourg, France) and a BSc in Chemistry from Glasgow Caledonian University, with an exchange semester at Brooklyn College (CUNY). He has also completed many specialist schools. See ' + go('education', 'Education') + '.' },
                 { k: ['award', 'honor', 'honour', 'scholarship', 'fellowship', 'prize', 'grant', 'won', 'hackathon'],
-                  a: 'Highlights: NYU PhD Student Fellowship in Chemistry, 3rd place at the Insilico Medicine AI-Driven Drug Discovery Hackathon (2024), two-time MOPGA Master&rsquo;s Scholarship, ECS Travel Grant, GROWTH@IRENA selection (100 of 1500+) and the Amanat educational grant. See ' + go('awards', 'Honors &amp; Awards') + '.' },
+                  a: 'Highlights: sponsored COP31 Student Delegate (Antalya, Nov 2026), NYU PhD Student Fellowship in Chemistry, 3rd place at the Insilico Medicine AI-Driven Drug Discovery Hackathon (2024), two-time MOPGA Master&rsquo;s Scholarship, ECS Travel Grant, GROWTH@IRENA selection (100 of 1500+) and the Amanat educational grant. See ' + go('awards', 'Honors &amp; Awards') + '.' },
                 { k: ['talk', 'presentation', 'speak', 'speech', 'panel', 'poster', 'conference', 'present'],
                   a: 'Recent talks include the TII AMRC&ndash;NYUAD collaboration workshop, the Hub71 Talent Matchmaking event, an NYUAD PhD student panel, exhibiting at GITEX Impact (Dubai), an R&amp;D showcase at AVESTA and an ECS poster. See ' + go('presentations', 'Presentations') + '.' },
                 { k: ['teach', 'adjunct', 'grader', 'proctor', 'lecture', 'organic chemistry', 'tutor'],
@@ -2325,6 +2356,23 @@
             document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.classList.contains('hidden')) closeChat(); });
             form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
             msgs.addEventListener('click', (e) => { const t = e.target.closest('[data-act="handoff"]'); if (t) showHandoff(); if (e.target.closest('a[href^="#"]')) closeChat(); });
+        })();
+    </script>
+    <script>
+        /* Content protection: blocks casual copying, right-click, dragging and print shortcuts.
+           Form fields stay usable so visitors can still write to Nurbol. */
+        (function () {
+            const el = (t) => (t && t.nodeType === 1 ? t : t && t.parentElement) || null;
+            const inField = (t) => { const e = el(t); return !!(e && e.closest('input, textarea, [contenteditable="true"]')); };
+            ['copy', 'cut'].forEach((ev) => document.addEventListener(ev, (e) => { if (inField(e.target) || inField(document.activeElement)) return; e.preventDefault(); }));
+            document.addEventListener('selectstart', (e) => { if (!inField(e.target)) e.preventDefault(); });
+            document.addEventListener('dragstart', (e) => e.preventDefault());
+            document.addEventListener('contextmenu', (e) => { const x = el(e.target); if (!inField(x) && !(x && x.closest('a'))) e.preventDefault(); });
+            document.addEventListener('keydown', (e) => {
+                const k = (e.key || '').toLowerCase();
+                if ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 's')) e.preventDefault();
+                if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'x' || k === 'a') && !inField(document.activeElement)) e.preventDefault();
+            });
         })();
     </script>
 </body>
